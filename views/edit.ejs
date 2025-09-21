@@ -1,0 +1,21 @@
+<h2>Editar Producto</h2>
+<form action="/edit/<%= producto.id %>?_method=PUT" method="POST">
+  <label>Nombre:</label>
+  <input type="text" name="nombre" value="<%= producto.nombre %>" required>
+
+  <label>Marca:</label>
+  <select name="marca_id" required>
+    <option value="">-- Seleccione Marca --</option>
+    <% marcas.forEach(m => { %>
+      <option value="<%= m.id %>" <% if(producto.marca_id == m.id){ %> selected <% } %>><%= m.nombre %></option>
+    <% }) %>
+  </select>
+
+  <label>Precio:</label>
+  <input type="number" name="precio" value="<%= producto.precio %>" step="0.01" required>
+
+  <label>Stock:</label>
+  <input type="number" name="stock" value="<%= producto.stock %>" required>
+
+  <button type="submit">Actualizar Producto</button>
+</form>
