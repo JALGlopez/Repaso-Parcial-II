@@ -4,7 +4,7 @@ const connection = mysql.createConnection({
   host: 'localhost',
   user: 'root',      // cambia si tu usuario es diferente
   password: 'Admin123456', // tu contraseña
-  database: 'repaso_parcial'
+  database: 'ventas_empresa'
 });
 
 connection.connect((err) => {
